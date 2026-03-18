@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alphaedge"
+version = "1.0.0"
+description = "Multi-Factor Stock Alpha Generation & Risk Platform"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Aditya Kanojiya"},
+]
+keywords = ["quantitative-finance", "alpha-generation", "factor-investing", "machine-learning"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+
+[project.scripts]
+alphaedge-etl = "alphaedge.etl.pipeline:main"
+alphaedge-features = "alphaedge.features.builder:main"
+alphaedge-backtest = "alphaedge.backtest.runner:main"
+alphaedge-dashboard = "alphaedge.dashboard.app:main"
+alphaedge-export = "alphaedge.export:main"
+
+[tool.setuptools.packages.find]
+include = ["alphaedge*"]
