@@ -164,7 +164,7 @@ cython_debug/
 # VS Code
 .vscode/
 
-# AlphaEdge Project Specifics
+# Stocklab Project Specifics
 data/
 logs/
 exports/

@@ -3,7 +3,7 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "alphaedge"
+name = "stocklab"
 version = "1.0.0"
 description = "Multi-Factor Stock Alpha Generation & Risk Platform"
 readme = "README.md"
@@ -23,11 +23,11 @@ classifiers = [
 ]
 
 [project.scripts]
-alphaedge-etl = "alphaedge.etl.pipeline:main"
-alphaedge-features = "alphaedge.features.builder:main"
-alphaedge-backtest = "alphaedge.backtest.runner:main"
-alphaedge-dashboard = "alphaedge.dashboard.app:main"
-alphaedge-export = "alphaedge.export:main"
+stocklab-etl = "stocklab.etl.pipeline:main"
+stocklab-features = "stocklab.features.builder:main"
+stocklab-backtest = "stocklab.backtest.runner:main"
+stocklab-dashboard = "stocklab.dashboard.app:main"
+stocklab-export = "stocklab.export:main"
 
 [tool.setuptools.packages.find]
-include = ["alphaedge*"]
+include = ["stocklab*"]

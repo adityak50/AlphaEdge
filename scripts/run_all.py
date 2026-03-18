@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-AlphaEdge — Master Pipeline Runner.
+Stocklab — Master Pipeline Runner.
 
 Runs the full pipeline end-to-end in a single command:
 
@@ -27,9 +27,9 @@ from pathlib import Path
 project_root = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(project_root))
 
-from alphaedge.logger import get_logger
+from stocklab.logger import get_logger
 
-log = get_logger("alphaedge.run_all")
+log = get_logger("stocklab.run_all")
 
 
 def run_stage(name: str, func, *args, **kwargs):
@@ -50,7 +50,7 @@ def run_stage(name: str, func, *args, **kwargs):
 
 
 def main() -> None:
-    """Execute the full AlphaEdge pipeline."""
+    """Execute the full Stocklab pipeline."""
     t_total = time.perf_counter()
 
     log.info("=" * 60)
@@ -58,20 +58,20 @@ def main() -> None:
     log.info("=" * 60)
 
     # ── Stage 1: ETL ─────────────────────────────────────────────────────
-    from alphaedge.etl.pipeline import run_etl_pipeline
+    from stocklab.etl.pipeline import run_etl_pipeline
     run_stage("ETL Pipeline (Extract → Transform → Load)", run_etl_pipeline)
 
     # ── Stage 2: Feature Engineering ─────────────────────────────────────
-    from alphaedge.features.builder import build_feature_matrix, save_feature_matrix
+    from stocklab.features.builder import build_feature_matrix, save_feature_matrix
     df = run_stage("Feature Engineering", build_feature_matrix)
     save_feature_matrix(df)
 
     # ── Stage 3+4: Signal Generation + Backtest ──────────────────────────
-    from alphaedge.backtest.runner import run_full_backtest
+    from stocklab.backtest.runner import run_full_backtest
     results = run_stage("Model Training + Backtesting", run_full_backtest)
 
     # ── Stage 5: Export ──────────────────────────────────────────────────
-    from alphaedge.export import export_all
+    from stocklab.export import export_all
     run_stage("CSV Export for Tableau", export_all)
 
     # ── Summary ──────────────────────────────────────────────────────────
@@ -87,7 +87,7 @@ def main() -> None:
             log.info("    %-30s: %.4f", k, v)
 
     print(f"\n✅ Pipeline complete in {elapsed:.1f}s")
-    print("   Dashboard:  python -m alphaedge.dashboard.app")
+    print("   Dashboard:  python -m stocklab.dashboard.app")
     print("   Exports:    exports/")
 
 

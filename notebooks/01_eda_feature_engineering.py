@@ -9,9 +9,9 @@
 # %% [markdown]
 # # Notebook 1: EDA & Feature Engineering
 #
-# ## AlphaEdge: Multi-Factor Stock Alpha Generation & Risk Platform
+# ## Stocklab: Multi-Factor Stock Alpha Generation & Risk Platform
 #
-# This notebook performs exploratory data analysis on the AlphaEdge
+# This notebook performs exploratory data analysis on the Stocklab
 # feature matrix and visualises the full feature construction pipeline.
 #
 # ### ⚠️ Synthetic Data Disclaimer

@@ -1,4 +1,4 @@
-# AlphaEdge: Multi-Factor Stock Alpha Generation & Risk Platform
+# Stocklab: Multi-Factor Stock Alpha Generation & Risk Platform
 
 A quantitative finance platform I built to perform end-to-end alpha signal generation, risk analysis, and portfolio construction. It leverages multi-factor models augmented by machine learning to score equities and utilizes SHAP values for model explainability.
 
@@ -8,8 +8,8 @@ A quantitative finance platform I built to perform end-to-end alpha signal gener
 ## Architecture
 
 ```
-AlphaEdge/
-├── alphaedge/                    # Core Python package
+Stocklab/
+├── stocklab/                    # Core Python package
 │   ├── config.py                 # Centralized configuration
 │   ├── logger.py                 # Structured logging setup
 │   ├── export.py                 # Tableau CSV export
@@ -62,7 +62,7 @@ AlphaEdge/
 ### Installation
 ```bash
 git clone <repo-url>
-cd AlphaEdge
+cd Stocklab
 pip install -r requirements.txt
 pip install -e .
 ```
@@ -77,19 +77,19 @@ This executes: **ETL → Feature Engineering → Model Training → Backtesting 
 ### Run Individual Steps
 ```bash
 # ETL only
-python -m alphaedge.etl.pipeline
+python -m stocklab.etl.pipeline
 
 # Feature engineering only
-python -m alphaedge.features.builder
+python -m stocklab.features.builder
 
 # Backtest only
-python -m alphaedge.backtest.runner
+python -m stocklab.backtest.runner
 
 # Export CSVs
-python -m alphaedge.export
+python -m stocklab.export
 
 # Launch dashboard
-python -m alphaedge.dashboard.app
+python -m stocklab.dashboard.app
 ```
 
 ## Data Pipeline
@@ -149,7 +149,7 @@ Four-page interactive web app with a dark theme:
 4. **Risk Monitor** — VIX overlay, sector concentration, rolling volatility
 
 ```bash
-python -m alphaedge.dashboard.app
+python -m stocklab.dashboard.app
 # → http://127.0.0.1:8050
 ```
 
@@ -159,7 +159,7 @@ Some fundamental data is synthetically generated using sector-calibrated statist
 
 ## Configuration
 
-Key parameters are centralized in `alphaedge/config.py`:
+Key parameters are centralized in `stocklab/config.py`:
 
 ```python
 MAX_TICKERS = None       # Set to e.g. 50 for faster dev runs
